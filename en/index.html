@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3MF Shelf ︱ A shelf for your 3MF files.</title><link rel="icon" href="../assets/logo.png"><style>:root{--plates:url("../assets/en_Plates.jpg");--search:url("../assets/en_Search.jpg")}
+*{box-sizing:border-box}body{margin:0;color:#202142;background:#f7f6ec;font:17px "Avenir Next","PingFang TC",sans-serif}button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ef792e;outline-offset:5px}
+.wrap{width:min(89%,1340px);margin:auto}header,.brand,nav,.row{display:flex;align-items:center}header{height:98px;justify-content:space-between;border-bottom:2px solid}nav{gap:32px;font-size:16px;font-weight:600}.brand{font:bold 28px "Avenir Next",sans-serif;letter-spacing:-1px;gap:10px}.brand img{width:50px}nav button{font:bold 14px Menlo,monospace;min-width:90px;height:44px}nav a:hover,nav button:hover{color:#ac084c}
+.hero{background:radial-gradient(#20214220 .8px,transparent 1px) center/15px 15px}
+.stage{display:grid;grid-template-columns:47% 51%;gap:2%;align-items:center;min-height:calc(100svh - 98px);padding:54px 0 76px}
+h1{font-size:min(4.58vw,69px);letter-spacing:-.055em;line-height:1.27;margin:24px 0 27px;font-weight:850}em{font-style:normal;color:#a70b4d}p{line-height:1.85;font-size:clamp(17px,1.38vw,21px);margin:0 0 34px;max-width:24em;text-wrap:pretty}.tag{font-size:clamp(17px,1.45vw,22px);font-weight:700}.tag:before{content:"";display:inline-block;background:#a50d50;width:15px;height:15px;margin-right:10px;clip-path:polygon(0 0,33% 0,33% 17%,66% 17%,66% 33%,100% 33%,100% 66%,66% 66%,66% 83%,33% 83%,33% 100%,0 100%)}
+.cta{display:inline-flex;align-items:center;gap:16px;background:#a70b4d;color:white;border:2px solid #231d3b;border-radius:7px;box-shadow:0 5px #211837;padding:16px 25px;font-weight:700;transition:.15s}.cta:hover{transform:translateY(-3px)}.cta:active{transform:translateY(4px);box-shadow:none}.row{gap:24px}.row small{font:bold 14px Menlo,monospace}
+.device{container-type:inline-size;position:relative}.shell{position:relative;background:linear-gradient(135deg,#f3f1e9,#d8d7ce 68%,#c9c7c0);border:.46cqw solid #222238;border-radius:6cqw 6cqw 15cqw 6cqw;box-shadow:inset 0 .8cqw white,inset 0 -1cqw #b1afa9,0 1.5cqw #908f91,0 2cqw #23233c,1cqw 4cqw 4cqw #25203b30;padding:5cqw 5.6cqw 3cqw}
+.bezel{background:#414151;border-radius:3cqw 3cqw 9cqw 3cqw;padding:6.2cqw 8cqw 5.6cqw;position:relative;box-shadow:inset 0 .45cqw #232139,0 .4cqw white}
+.lcd{position:relative;box-shadow:0 0 0 .5cqw #1f2330;overflow:hidden;background:#baca71}.lcd:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 .32cqw,#132b1710 .32cqw .45cqw);box-shadow:inset .6cqw .7cqw 1.4cqw #15251260;pointer-events:none}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.rail{position:absolute;inset:0 8cqw auto;display:flex;align-items:center;gap:2cqw;height:6.2cqw;font:bold 1.65cqw Menlo,monospace;color:#eee;letter-spacing:.22cqw}.rail:before,.rail:after{content:"";flex:1;border-top:.45cqw solid #ec4782;border-bottom:.45cqw solid #888bb9;height:.55cqw}
+.led{position:absolute;left:2.7cqw;top:42%;width:2cqw;height:2cqw;background:#ff5263;box-shadow:0 0 1.4cqw red,inset 0 .4cqw #ffaaaa;border-radius:50%}
+.controls{position:relative;height:25cqw;font:bold 2cqw Menlo,monospace}
+.pad{position:absolute;top:3.6cqw;left:2cqw;width:20cqw;height:20cqw;filter:drop-shadow(0 .7cqw #111122) drop-shadow(0 1cqw .5cqw #24243255)}
+.pad:before{content:"";position:absolute;inset:0;background:linear-gradient(#42414a,#242430);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.pad:after{content:"";position:absolute;inset:37%;background:#242432;border-radius:50%;box-shadow:inset 0 .45cqw #16161e;pointer-events:none}
+.pad button{width:50%;position:absolute;height:100%;color:#888897;text-align:left;padding-left:1.5cqw;font-size:3.5cqw}.pad button+button{right:0;transform:rotate(180deg)}.pad:has(button:active){top:4.3cqw}
+.key{position:absolute;width:11cqw;height:11cqw;color:#ffcee0;font:bold 4cqw "Avenir Next",sans-serif;background:linear-gradient(145deg,#cf2167,#90033d);border-radius:50%;box-shadow:inset 0 .6cqw #ed5b8a,0 .9cqw #59052c,0 1.6cqw 1cqw #351b3460,0 0 0 1cqw #c4c1bb;right:4cqw;top:3.8cqw}
+#b{right:19cqw;top:10cqw}.key:active,.key.on{transform:translateY(.8cqw);box-shadow:inset 0 .5cqw #800839}
+.center{position:absolute;left:27cqw;top:6cqw;text-align:center;line-height:1.9;color:#454563;font:600 2.05cqw/1.85 "PingFang TC",sans-serif}
+.center strong{font:italic 900 3.3cqw "Avenir Next",sans-serif;letter-spacing:-.12cqw}
+#demo{background:#21213c;color:#fffdf2;min-height:100svh;display:grid;align-items:center;padding:80px 0}.demoGrid{display:grid;grid-template-columns:34% 62%;gap:4%;align-items:center}h2{font-size:min(3.36vw,50px);line-height:1.3;margin:30px 0 24px;letter-spacing:-.04em}.tabs{display:flex;gap:20px}.tabs button{font-weight:bold;min-height:44px;color:#cccbd6;border-bottom:3px solid transparent}.tabs [aria-pressed=true]{color:#d9ec8b;border-color:#d9ec8b}.screen{border-radius:12px;overflow:hidden;display:block;box-shadow:0 25px 50px #11112688;position:relative;width:100%}.screen img{width:100%;display:block}.screen:after{content:"";position:absolute;pointer-events:none;opacity:0;border:3px solid #bc0051;border-radius:7px;box-shadow:0 0 0 100vw #17173366}
+.s1:after{left:65%;top:24%;width:20%;height:25%}.s2:after{left:19%;top:18%;width:19%;height:38%}.s3:after{left:13%;top:80%;width:11%;height:6%}.screen.show:after{opacity:1;transition:opacity .4s}.next{color:#d9ec8b;font-weight:bold;height:48px}
+@media(max-width:950px){.stage,.demoGrid{grid-template-columns:1fr;gap:48px;max-width:660px}.stage{padding:44px 0 65px}h1{font-size:clamp(31px,8.95vw,65px);margin:18px 0}h2{font-size:min(8.7vw,38px)}p{max-width:31em;margin-bottom:24px}header{height:74px}.brand{font-size:22px}.brand img{width:39px}nav a{display:none}nav{gap:0}.row{gap:16px}.row small{font-size:12px}.cta{padding:12px 16px}.demoGrid{align-content:center}.device{max-width:570px;width:100%;margin:auto}#demo{padding:48px 0}.tabs{gap:16px}.tabs button{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.shell{animation:load .55s ease-out}@keyframes load{from{opacity:0;transform:translateY(18px)}}}
+#organize{background:#e9eecf;min-height:100svh;display:grid;align-items:center;padding:80px 0}
+.org{display:grid;grid-template-columns:44% 52%;gap:52px 4%;align-items:center}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:415px}
+.choices button{background:#fcfbf2;border:2px solid;border-radius:7px;box-shadow:0 4px #202142;padding:13px 0;font-weight:700;transition:.15s}
+.choices button:hover{transform:translateY(-2px)}
+.choices [aria-pressed=true]{background:#a70b4d;color:white;border-color:#202142;transform:translateY(3px);box-shadow:0 1px #202142}
+.case{background:#faf9ee;border:3px solid #202142;box-shadow:7px 8px #202142;border-radius:12px;overflow:hidden}
+.bar{background:#202142;color:#e6f39e;display:flex;justify-content:space-between;padding:15px 5%;font:bold 15px Menlo,"PingFang TC",sans-serif}
+.tree{padding:6%;background:radial-gradient(#20352220 1px,transparent 1px) center/12px 12px}
+.file{display:flex;align-items:center;gap:5%;border:2px solid #202142;padding:4%;background:#fffef8;border-radius:6px}
+.file b,.file small{display:block;overflow-wrap:anywhere}.file b{font-size:clamp(20px,1.8vw,32px)}.file small{font-weight:600;font-size:16px;margin-bottom:6px}
+.thumb{width:22%;flex:none;aspect-ratio:1.32;background:url('../assets/en_Hybrid.jpg') 24.7% 24%/630% auto;border:2px solid #202142;border-radius:4px}
+.result{background:#dfea97}.result .thumb{background-image:url('../assets/en_Hybrid.jpg')}
+.down{display:flex;gap:14px;align-items:center;margin:4% 0 4% 12%;color:#9d0547;font-weight:bold}
+.how{border-top:2px solid #202142;min-height:105px;line-height:1.7;padding:20px 6%;font-weight:600}
+.note{grid-column:1/-1;border-top:1px solid #858970;padding-top:22px;line-height:1.9}
+@media(max-width:950px){.org{grid-template-columns:1fr;max-width:660px;gap:38px}#organize{padding:56px 0}.bar{font-size:13px}.file small{font-size:14px}.file b{font-size:18px}.how{font-size:16px}.note{font-size:15px}.org .choices{max-width:none}nav a[href="#organize"]{display:block;font-size:14px}nav{gap:10px}}
+@media(max-width:410px){nav a[href="#organize"]{display:none}}
+ 
+.stage p strong{color:#a70b4d}.stage p{max-width:23em}.more{font-weight:bold;border-bottom:1px solid;padding:10px 0}.more:hover{color:#a70b4d}
+.feedback{position:absolute;top:calc(100% + 3.6cqw);width:100%;text-align:center;font-size:clamp(16px,1.5vw,21px);font-weight:700;color:#921244}
+.stage{padding-bottom:max(100px,7.4vw)}.tabs{gap:18px}.tabs button{font-size:clamp(14px,1.2vw,19px)}
+.s1:after{left:65.1%;top:32.65%;width:20%;height:8%;border-radius:5px}
+.zoom{display:none;position:absolute;z-index:2;box-shadow:0 12px 36px #13132966,0 0 0 3px #d9ec8b;overflow:hidden;border-radius:8px;background-repeat:no-repeat}
+.show.s1 .zoom{display:block;left:5%;top:32%;width:55%;aspect-ratio:4.05;background-image:var(--plates);background-size:500% auto;background-position:81.73% 35.9%}
+.show.s2 .zoom{display:block;left:42%;top:27%;width:51%;aspect-ratio:3.6;background-image:var(--search);background-size:550% auto;background-position:24% 42.6%}
+.show.s3 .zoom{display:block;left:35%;top:67%;width:34%;aspect-ratio:3.35;background-image:var(--plates);background-size:990% auto;background-position:15.25% 85.3%}
+@media(prefers-reduced-motion:no-preference){.show .zoom{animation:load .35s ease-out}}
+@media(max-width:950px){.stage p{max-width:30em}.row{flex-wrap:wrap}.tabs{gap:14px}.stage{padding-bottom:94px}.more{font-size:15px}.device{scroll-margin-bottom:60px}}
+@media(max-width:380px){.row{gap:10px}.more{font-size:13px}.cta{padding:12px}.tabs{gap:10px}}
+</style><link rel="stylesheet" href="../assets/site.css"></head><body><div class="hero"><header class="wrap"><a class="brand" href="../en/index.html"><img alt="" src="../assets/logo.png">3MF Shelf</a><nav class="links"><a class="jump" href="#demo">Plates</a><a class="jump" href="#organize">Organize</a><a href="../en/support/index.html">Support</a><a href="../en/privacy/index.html">Privacy Policy</a><a class="lang" href="../index.html" lang="zh-Hant">繁體中文</a><button id="pause">Ⅱ Pause</button></nav></header><main class="wrap stage"><div><div class=tag>A shelf for your 3MF files.</div><h1>Remember the part,<br>but <em>which plate?</em></h1><p>The planter is fine. You just need a new drip tray. <strong>Check each plate without opening a slicer.</strong> With 3MF Shelf on your Mac, you can spot the tray on plate 2.</p><div class=row><button class=cta id=tryPlate>▶　See plate 2</button><a class=more href="#demo">See the app ↓</a></div></div>
+<div class=device><div class=feedback aria-live="polite"></div><div class=shell><div class=bezel><div class=rail>3MF SHELF　 /　 MAC</div><i class=led></i><div class=lcd><canvas width=216 height=144 aria-label="Pixel animation of a planter, drip tray and spacer ring"></canvas></div></div>
+<div class=controls><div class=pad><button id=prev aria-label="Previous plate">◀</button><button id=next aria-label="Next plate">◀</button></div><div class=center><strong>3MF Shelf</strong><br>◀ ▶ Plate　A Color<br>B Auto</div><button class=key id=a aria-label="Toggle color">A</button><button class=key id=b aria-label="Auto">B</button></div></div></div></main></div>
+<section id=demo><div class="wrap demoGrid"><div><div class=tabs><button>See plate 2</button><button>Find a file</button><button>Reprint</button></div><h2></h2><p id=desc></p><button class=next id=forward></button></div><button class=screen aria-label="Toggle screenshot highlights"><img id=actual><span class=zoom aria-hidden=true></span></button></div></section>
+<section id="organize"><div class="wrap org">
+<div class="intro"><div class="tag">Organize your 3MF files</div>
+<h2>Found it?<br>Keep it handy.</h2>
+<p>Will you remember what’s in model_03 next time? Rename the project Ripple Planter and move it into your Garden folder.</p>
+<div class="choices"><button>Rename</button><button>Move</button><button>New folder</button><button>Save a copy</button></div>
+</div>
+<div class="case"><div class="bar"><span>▰　3MF SHELF</span><span>Demo　<span id="num"></span></span></div>
+<div class="tree" aria-live="polite">
+<div class="file"><div class="thumb"></div><div><small id="from"></small><b id="old"></b></div></div>
+<div class="down">▼<span id="verb"></span></div>
+<div class="file result"><div class="thumb"></div><div><small id="to"></small><b id="new"></b></div></div>
+</div><div class="how" id="how"></div></div>
+<div class="note">Select multiple projects to move, copy or send them to the Trash together. Each action applies to the entire 3MF file.</div>
+</div></section>
+<script>
+const $=q=>document.querySelector(q),c=$('canvas').getContext('2d'),green=['#c3d576','#91ad53','#517636','#193f2d'],ink=green[3],bg=green[0];
+const glyph="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./:- ".split(''),bits="0e11111f111111 1e11111e11111e 0f10101010100f 1e11111111111e 1f10101e10101f 1f10101e101010 0f10101711110f 1111111f111111 0e04040404040e 0702020212120c 11121418141211 1010101010101f 111b1515111111 11191513111111 0e11111111110e 1e11111e101010 0e11111115120d 1e11111e141211 0f10100e01011e 1f040404040404 1111111111110e 11111111110a04 11111115151b11 11110a040a1111 11110a04040404 1f01020408101f 0e11131519110e 040c040404040e 0e11010204081f 1e01010e01011e 02060a121f0202 1f10101e01011e 0e10101e11110e 1f010204080808 0e11110e11110e 0e11110f01010e 00000000000606 01010204081010 00040000040000 0000001f000000 00000000000000".split(' ');
+function rect(x,y,w,h,f=ink){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function txt(s,x,y,f=ink,k=1){for(let a of s){let b=bits[glyph.indexOf(a)];for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(parseInt(b.slice(j*2,j*2+2),16)&16>>i)rect(x+i*k,y+j*k,k,k,f);x+=6*k}}
+let plate=0,color=false,auto=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
+function draw(){
+rect(0,0,216,144,bg);txt('RIPPLE PLANTER.3MF',8,8);txt('0'+(1+plate)+'/03',178,8);rect(8,20,200,1);
+for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++)rect(108+(i-j)*9,88+(i+j)*3,1,1,green[1])
+let pal=color?[['#ffbc85','#e97c43','#b34725','#723120'],['#ffd599','#c38f5d','#905434','#603721'],['#95e7dc','#67bbb0','#408178','#204f4a']][plate]:green;
+let pix=c.getImageData(0,0,216,144),z=new Float32Array(216*144).fill(-999),angle=t*.00065,cs=Math.cos(angle),sn=Math.sin(angle);
+let profile=[[[0,0],[31,0],[41,55],[36,55],[27,6],[0,6]],[[0,0],[45,0],[46,10],[42,10],[41,4],[0,4]],[[30,0],[44,0],[44,8],[30,8],[30,0]]][plate];
+function point(r,h,i){let a=Math.PI*i/48;r*=plate?1:1+.10*Math.cos(12*a);let x=r*Math.cos(a),y=r*Math.sin(a),u=x*cs-y*sn,v=y*cs+x*sn;return [108+u,(plate?74:93)+v*.437-h*.899,v*.899+h*.437]}
+function tri(a,b,d,f){let X=b[0]-a[0],Y=b[1]-a[1],U=d[0]-a[0],V=d[1]-a[1],det=X*V-Y*U;if(!det)return;
+for(let y=Math.floor(Math.min(a[1],b[1],d[1]));y<=Math.max(a[1],b[1],d[1]);y++)for(let x=Math.floor(Math.min(a[0],b[0],d[0]));x<=Math.max(a[0],b[0],d[0]);x++){let u=((x-a[0])*V-(y-a[1])*U)/det,v=((y-a[1])*X-(x-a[0])*Y)/det;if(u<0||v<0||u+v>1)continue;let k=x+216*y,h=a[2]+u*(b[2]-a[2])+v*(d[2]-a[2]);if(h<z[k])continue;z[k]=h;let n=parseInt(pal[f].slice(1),16);pix.data[4*k]=n>>16;pix.data[4*k+1]=n>>8&255;pix.data[4*k+2]=n&255}}
+for(let j=1;j<profile.length;j++)for(let i=0;i<96;i++){let a=point(...profile[j-1],i),b=point(...profile[j-1],i+1),d=point(...profile[j],i),e=point(...profile[j],i+1),f=j==3?0:j==2?(b[2]-a[2]>1?1:b[2]-a[2]<-1?3:2):j==5?2:3;tri(a,b,d,f);tri(b,d,e,f)}
+for(let i=0;i<z.length;i++)if(z[i]>-999&&[1,-1,216,-216].some(q=>z[i+q]==-999)){pix.data.set([25,63,45,255],4*i)}
+c.putImageData(pix,0,0)
+for(let i=0;i<3;i++){let x=12+i*18;rect(x,119,15,15);if(i!=plate)rect(x+1,120,13,13,bg);txt(String(i+1),x+5,123,i==plate?bg:ink)}
+let name=['PLANTER','DRAIN TRAY','SPACER RING'][plate];txt(name,208-name.length*12,120,ink,2)
+for(let [x,y] of [[44,53],[169,76],[158,40]]){let r=2+Math.round(1.5*Math.sin(t/360+x));rect(x-r,y,2*r+1,1);rect(x,y-r,1,2*r+1)}
+}
+function switchTo(i){plate=(i+3)%3;last=t;draw();tell()}
+function pause(){paused=!paused;sync()}
+function sync(){$('#pause').textContent=paused?'▶ Play':'Ⅱ Pause';$('#b').classList.toggle('on',auto&&!paused);$('#a').classList.toggle('on',color)}
+$('#prev').onclick=()=>{auto=false;switchTo(plate-1);sync()};$('#next').onclick=()=>{auto=false;switchTo(plate+1);sync()};$('#a').onclick=()=>{color=!color;draw();sync()};$('#b').onclick=()=>{auto=paused||!auto;paused=false;last=t;sync()};$('#pause').onclick=pause;
+onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;let id={arrowright:'next',arrowleft:'prev',a:'a',b:'b'}[e.key.toLowerCase()];if(id){e.preventDefault();$('#'+id).click()}}
+function tell(){
+ $('.feedback').textContent=['Plate 1　Planter','Plate 2　Found the tray!','Plate 3　Spacer ring'][plate];
+ $('#tryPlate').textContent=plate===1?'◀　Plate 1':'▶　See plate 2'
+}
+$('#tryPlate').onclick=()=>{auto=false;switchTo(plate===1?0:1);sync();if(innerWidth<=950&&$('.device').getBoundingClientRect().bottom>innerHeight)$('.device').scrollIntoView({block:'center',behavior:paused?'instant':'smooth'})};
+tell();sync();draw();setInterval(()=>{if(paused||document.hidden||$('canvas').getBoundingClientRect().bottom<0)return;t+=60;if(auto&&t-last>=3600)switchTo(plate+1);else draw()},60)
+const imgRef=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim().slice(5,-2);const data=[['Where’s the tray?','Plate 1 only shows the planter. In 3MF Shelf, choose plate 2 in the list on the right to preview the tray without opening a slicer.','Forgot the filename? →',imgRef('plates')],['All you remember is “Tray”.','Search for Tray across projects. The results show Drain Tray on plate 2 of Ripple Planter.','Ready to slice? →',imgRef('search')],['Open your slicer when you’re ready.','Click Bambu Studio to open the whole project, then select plate 2 to slice and print.','Make it easier to find next time ↓',imgRef('plates')]];
+let step=0;const tabs=[...document.querySelectorAll('.tabs button')];function show(i){step=i;let [title,desc,next,src]=data[i];$('h2').innerHTML=title;$('#desc').textContent=desc;$('#forward').textContent=next;$('#actual').src=src;$('#actual').alt=desc;$('.screen').className='screen s'+(i+1);requestAnimationFrame(()=>requestAnimationFrame(()=>$('.screen').classList.add('show')));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));$('#forward').onclick=()=>step===2?$("#organize").scrollIntoView():show(step+1);$('.screen').onclick=()=>$('.screen').classList.toggle('show');show(0)
+const examples=[
+['Downloads','model_03.3mf','Downloads','Ripple Planter.3mf','Rename','Check the preview, then give the file a name you recognize. The model stays the same.'],
+['Downloads','Ripple Planter.3mf','Library / Garden','Ripple Planter.3mf','Move','Choose the Garden folder as the destination. The project leaves Downloads.'],
+['Library / Garden','Ripple Planter.3mf','Library / Garden / Pots','Ripple Planter.3mf','Create folder and move','Enter Pots in the new subfolder field when moving the file to Garden.'],
+['Library / Garden / Pots','Ripple Planter.3mf','Library / To print','Ripple Planter.3mf','Keep the original','Save a copy in To print. Try different sizes or colors in your slicer using the copy.']];
+const choices=[...document.querySelectorAll('.choices button')];
+function organize(i){
+ choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('#num').textContent='0'+(i+1)+'/04';
+ ['from','old','to','new','verb','how'].forEach((id,j)=>$('#'+id).textContent=examples[i][j]);
+ if(!paused&& !matchMedia('(prefers-reduced-motion: reduce)').matches)
+ $('.result').animate([{opacity:.1,transform:'translateY(-14px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'steps(5)'});
+}
+choices.forEach((b,i)=>b.onclick=()=>organize(i));organize(0)
+</script>
+<footer><div class="wrap"><div class="foot"><a class="brand" href="../en/index.html"><img alt="" src="../assets/logo.png">3MF Shelf</a><div class="links"><a href="../en/index.html">Home</a><a href="../en/support/index.html">Support</a><a href="../en/privacy/index.html">Privacy Policy</a><a class="lang" href="../index.html" lang="zh-Hant">繁體中文</a></div></div><small>3MF Shelf is an independent macOS utility. It is not affiliated with the 3MF Consortium or Bambu Lab.</small></div></footer><script>if(location.protocol.startsWith('http'))document.querySelectorAll('a[href$="index.html"]').forEach(a=>a.href=a.href.replace(/index[.]html$/,''))</script></body></html>

@@ -57,9 +57,12 @@ canvas{display:block;width:100%;image-rendering:pixelated}
 @media(prefers-reduced-motion:no-preference){.show .zoom{animation:load .35s ease-out}}
 @media(max-width:950px){.stage p{max-width:30em}.row{flex-wrap:wrap}.tabs{gap:14px}.stage{padding-bottom:94px}.more{font-size:15px}.device{scroll-margin-bottom:60px}}
 @media(max-width:380px){.row{gap:10px}.more{font-size:13px}.cta{padding:12px}.tabs{gap:10px}}
+#autoLabel{display:inline-block;padding:0 1cqw;border-radius:.55cqw;font-weight:700}
+#autoLabel.active{background:#203e30;color:#e1ef94}
+#b.on{outline:.55cqw solid #a70b4d;outline-offset:.55cqw}
 </style><link rel="stylesheet" href="../assets/site.css"></head><body><div class="hero"><header class="wrap"><a class="brand" href="../en/index.html"><img alt="" src="../assets/logo.png">3MF Shelf</a><nav class="links"><a class="jump" href="#demo">Plates</a><a class="jump" href="#organize">Organize</a><a href="../en/support/index.html">Support</a><a href="../en/privacy/index.html">Privacy Policy</a><a class="lang" href="../index.html" lang="zh-Hant">繁體中文</a><button id="pause">Ⅱ Pause</button></nav></header><main class="wrap stage"><div><div class=tag>A shelf for your 3MF files.</div><h1>Remember the part,<br>but <em>which plate?</em></h1><p>The planter is fine. You just need a new drip tray. <strong>Check each plate without opening a slicer.</strong> With 3MF Shelf on your Mac, you can spot the tray on plate 2.</p><div class=row><button class=cta id=tryPlate>▶　See plate 2</button><a class=more href="#demo">See the app ↓</a></div></div>
 <div class=device><div class=feedback aria-live="polite"></div><div class=shell><div class=bezel><div class=rail>3MF SHELF　 /　 MAC</div><i class=led></i><div class=lcd><canvas width=216 height=144 aria-label="Pixel animation of a planter, drip tray and spacer ring"></canvas></div></div>
-<div class=controls><div class=pad><button id=prev aria-label="Previous plate">◀</button><button id=next aria-label="Next plate">◀</button></div><div class=center><strong>3MF Shelf</strong><br>◀ ▶ Plate　A Color<br>B Auto</div><button class=key id=a aria-label="Toggle color">A</button><button class=key id=b aria-label="Auto">B</button></div></div></div></main></div>
+<div class=controls><div class=pad><button id=prev aria-label="Previous plate">◀</button><button id=next aria-label="Next plate">◀</button></div><div class=center><strong>3MF Shelf</strong><br>◀ ▶ Plate　A Color<br><span id="autoLabel">B Auto</span></div><button class=key id=a aria-label="Toggle color">A</button><button class=key id=b aria-pressed="false" aria-label="Auto">B</button></div></div></div></main></div>
 <section id=demo><div class="wrap demoGrid"><div><div class=tabs><button>See plate 2</button><button>Find a file</button><button>Reprint</button></div><h2></h2><p id=desc></p><button class=next id=forward></button></div><button class=screen aria-label="Toggle screenshot highlights"><img id=actual><span class=zoom aria-hidden=true></span></button></div></section>
 <section id="organize"><div class="wrap org">
 <div class="intro"><div class="tag">Organize your 3MF files</div>
@@ -80,7 +83,7 @@ const $=q=>document.querySelector(q),c=$('canvas').getContext('2d'),green=['#c3d
 const glyph="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./:- ".split(''),bits="0e11111f111111 1e11111e11111e 0f10101010100f 1e11111111111e 1f10101e10101f 1f10101e101010 0f10101711110f 1111111f111111 0e04040404040e 0702020212120c 11121418141211 1010101010101f 111b1515111111 11191513111111 0e11111111110e 1e11111e101010 0e11111115120d 1e11111e141211 0f10100e01011e 1f040404040404 1111111111110e 11111111110a04 11111115151b11 11110a040a1111 11110a04040404 1f01020408101f 0e11131519110e 040c040404040e 0e11010204081f 1e01010e01011e 02060a121f0202 1f10101e01011e 0e10101e11110e 1f010204080808 0e11110e11110e 0e11110f01010e 00000000000606 01010204081010 00040000040000 0000001f000000 00000000000000".split(' ');
 function rect(x,y,w,h,f=ink){c.fillStyle=f;c.fillRect(x,y,w,h)}
 function txt(s,x,y,f=ink,k=1){for(let a of s){let b=bits[glyph.indexOf(a)];for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(parseInt(b.slice(j*2,j*2+2),16)&16>>i)rect(x+i*k,y+j*k,k,k,f);x+=6*k}}
-let plate=0,color=false,auto=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
+let plate=0,color=false,auto=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,cycle=null;
 function draw(){
 rect(0,0,216,144,bg);txt('RIPPLE PLANTER.3MF',8,8);txt('0'+(1+plate)+'/03',178,8);rect(8,20,200,1);
 for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++)rect(108+(i-j)*9,88+(i+j)*3,1,1,green[1])
@@ -97,17 +100,27 @@ for(let i=0;i<3;i++){let x=12+i*18;rect(x,119,15,15);if(i!=plate)rect(x+1,120,13
 let name=['PLANTER','DRAIN TRAY','SPACER RING'][plate];txt(name,208-name.length*12,120,ink,2)
 for(let [x,y] of [[44,53],[169,76],[158,40]]){let r=2+Math.round(1.5*Math.sin(t/360+x));rect(x-r,y,2*r+1,1);rect(x,y-r,1,2*r+1)}
 }
-function switchTo(i){plate=(i+3)%3;last=t;draw();tell()}
+function switchTo(i){plate=(i+3)%3;draw();tell()}
 function pause(){paused=!paused;sync()}
-function sync(){$('#pause').textContent=paused?'▶ Play':'Ⅱ Pause';$('#b').classList.toggle('on',auto&&!paused);$('#a').classList.toggle('on',color)}
-$('#prev').onclick=()=>{auto=false;switchTo(plate-1);sync()};$('#next').onclick=()=>{auto=false;switchTo(plate+1);sync()};$('#a').onclick=()=>{color=!color;draw();sync()};$('#b').onclick=()=>{auto=paused||!auto;paused=false;last=t;sync()};$('#pause').onclick=pause;
-onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;let id={arrowright:'next',arrowleft:'prev',a:'a',b:'b'}[e.key.toLowerCase()];if(id){e.preventDefault();$('#'+id).click()}}
+function sync(){$('#pause').textContent=paused?'▶ Play':'Ⅱ Pause';
+ const playing=auto&&!paused;
+ $('#b').classList.toggle('on',playing);
+ $('#b').setAttribute('aria-pressed',String(playing));
+ $('#autoLabel').classList.toggle('active',playing);
+ $('#autoLabel').textContent=playing?'B ▶ Playing':auto?'B Ⅱ Paused':'B Auto';
+ if(playing&&cycle===null)cycle=setInterval(()=>switchTo(plate+1),3000);
+ if(!playing&&cycle!==null){clearInterval(cycle);cycle=null}
+ $('#a').classList.toggle('on',color)}
+$('#prev').onclick=()=>{auto=false;switchTo(plate-1);sync()};$('#next').onclick=()=>{auto=false;switchTo(plate+1);sync()};$('#a').onclick=()=>{color=!color;draw();sync()};$('#b').onclick=()=>{auto=paused||!auto;
+ if(auto){paused=false;switchTo(plate+1)}
+ sync()};$('#pause').onclick=pause;
+onkeydown=e=>{if((e.repeat&&/^[ab]$/i.test(e.key))||e.altKey||e.ctrlKey||e.metaKey)return;let id={arrowright:'next',arrowleft:'prev',a:'a',b:'b'}[e.key.toLowerCase()];if(id){e.preventDefault();$('#'+id).click()}}
 function tell(){
  $('.feedback').textContent=['Plate 1　Planter','Plate 2　Found the tray!','Plate 3　Spacer ring'][plate];
  $('#tryPlate').textContent=plate===1?'◀　Plate 1':'▶　See plate 2'
 }
 $('#tryPlate').onclick=()=>{auto=false;switchTo(plate===1?0:1);sync();if(innerWidth<=950&&$('.device').getBoundingClientRect().bottom>innerHeight)$('.device').scrollIntoView({block:'center',behavior:paused?'instant':'smooth'})};
-tell();sync();draw();setInterval(()=>{if(paused||document.hidden||$('canvas').getBoundingClientRect().bottom<0)return;t+=60;if(auto&&t-last>=3600)switchTo(plate+1);else draw()},60)
+tell();sync();draw();setInterval(()=>{if(paused||document.hidden||$('canvas').getBoundingClientRect().bottom<0)return;t+=60;draw()},60)
 const imgRef=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim().slice(5,-2);const data=[['Where’s the tray?','Plate 1 only shows the planter. In 3MF Shelf, choose plate 2 in the list on the right to preview the tray without opening a slicer.','Forgot the filename? →',imgRef('plates')],['All you remember is “Tray”.','Search for Tray across projects. The results show Drain Tray on plate 2 of Ripple Planter.','Ready to slice? →',imgRef('search')],['Open your slicer when you’re ready.','Click Bambu Studio to open the whole project, then select plate 2 to slice and print.','Make it easier to find next time ↓',imgRef('plates')]];
 let step=0;const tabs=[...document.querySelectorAll('.tabs button')];function show(i){step=i;let [title,desc,next,src]=data[i];$('h2').innerHTML=title;$('#desc').textContent=desc;$('#forward').textContent=next;$('#actual').src=src;$('#actual').alt=desc;$('.screen').className='screen s'+(i+1);requestAnimationFrame(()=>requestAnimationFrame(()=>$('.screen').classList.add('show')));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 tabs.forEach((b,i)=>b.onclick=()=>show(i));$('#forward').onclick=()=>step===2?$("#organize").scrollIntoView():show(step+1);$('.screen').onclick=()=>$('.screen').classList.toggle('show');show(0)

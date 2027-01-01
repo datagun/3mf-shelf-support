@@ -60,8 +60,14 @@ canvas{display:block;width:100%;image-rendering:pixelated}
 #autoLabel{display:inline-block;padding:0 1cqw;border-radius:.55cqw;font-weight:700}
 #autoLabel.active{background:#203e30;color:#e1ef94}
 #b.on{outline:.55cqw solid #a70b4d;outline-offset:.55cqw}
+.plateStatus{position:absolute;top:calc(100% + 2.8cqw);width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 3%;line-height:1.3}
+.plateStatus .feedback{position:static;width:auto;text-align:left;font-size:clamp(14px,3.4cqw,20px)}
+#sound{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;color:#242448;font-size:14px;font-weight:700;white-space:nowrap;padding:0 4px;touch-action:manipulation}
+#sound:hover{color:#a70b4d}
+#sound[aria-pressed="true"] .mute,#sound[aria-pressed="false"] .waves{display:none}
+@container(max-width:340px){.plateStatus{padding:0}#sound{font-size:12px;gap:4px}}
 </style><link rel="stylesheet" href="./assets/site.css"></head><body><div class="hero"><header class="wrap"><a class="brand" href="./index.html"><img alt="" src="./assets/logo.png">3MF Shelf</a><nav class="links"><a class="jump" href="#demo">逐盤預覽</a><a class="jump" href="#organize">檔案整理</a><a href="./support/index.html">技術支援</a><a href="./privacy/index.html">隱私權政策</a><a class="lang" href="./en/index.html" lang="en">English</a><button id="pause">Ⅱ 暫停動畫</button></nav></header><main class="wrap stage"><div><div class=tag>給你的 3MF，一個專屬的模型櫃。</div><h1>記得那個零件，<br>卻忘了它在<em>哪一盤？</em></h1><p>花盆還好好的，只想補印底下的接水盤。<br><strong>不用打開切片軟體，</strong>在 Mac 上用 3MF Shelf 就能一盤一盤看，找到藏在第 2 盤的接水盤。</p><div class=row><button class=cta id=tryPlate>▶　看第 2 盤</button><a class=more href="#demo">看 App 實際畫面 ↓</a></div></div>
-<div class=device><div class=feedback aria-live="polite"></div><div class=shell><div class=bezel><div class=rail>3MF SHELF　 /　 MAC</div><i class=led></i><div class=lcd><canvas width=216 height=144 aria-label="花盆、接水盤與墊圈的像素動畫"></canvas></div></div>
+<div class=device><div class="plateStatus"><div class=feedback aria-live="polite"></div><button id="sound" aria-label="按鍵音效" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M1 6h4V4h2V2h2v14H7v-2H5v-2H1z"/><path class="waves" d="M11 6h2v6h-2zM14 4h2v2h-2zM16 6h2v6h-2zM14 12h2v2h-2z"/><path class="mute" d="M11 6h2v2h-2zM15 6h2v2h-2zM13 8h2v2h-2zM11 10h2v2h-2zM15 10h2v2h-2z"/></svg><span id="soundState"></span></button></div><div class=shell><div class=bezel><div class=rail>3MF SHELF　 /　 MAC</div><i class=led></i><div class=lcd><canvas width=216 height=144 aria-label="花盆、接水盤與墊圈的像素動畫"></canvas></div></div>
 <div class=controls><div class=pad><button id=prev aria-label="上一盤">◀</button><button id=next aria-label="下一盤">◀</button></div><div class=center><strong>3MF Shelf</strong><br>◀ ▶ 換盤　A 換色<br><span id="autoLabel">B 自動輪播</span></div><button class=key id=a aria-label="切換原色與四階綠">A</button><button class=key id=b aria-pressed="false" aria-label="自動輪播">B</button></div></div></div></main></div>
 <section id=demo><div class="wrap demoGrid"><div><div class=tabs><button>看第 2 盤</button><button>忘了檔名</button><button>準備補印</button></div><h2></h2><p id=desc></p><button class=next id=forward></button></div><button class=screen aria-label="切換重點標示與完整截圖"><img id=actual><span class=zoom aria-hidden=true></span></button></div></section>
 <section id="organize"><div class="wrap org">
@@ -100,6 +106,54 @@ for(let i=0;i<3;i++){let x=12+i*18;rect(x,119,15,15);if(i!=plate)rect(x+1,120,13
 let name=['PLANTER','DRAIN TRAY','SPACER RING'][plate];txt(name,208-name.length*12,120,ink,2)
 for(let [x,y] of [[44,53],[169,76],[158,40]]){let r=2+Math.round(1.5*Math.sin(t/360+x));rect(x-r,y,2*r+1,1);rect(x,y-r,1,2*r+1)}
 }
+// Short, locally synthesized UI sounds. Only direct controls trigger playback.
+const soundButton=$('#sound');
+let audioCtx,voice,soundOn=true;
+try{soundOn=localStorage.getItem('shelf.sound')!=='off'}catch{}
+function soundLabel(){
+ soundButton.setAttribute('aria-pressed',String(soundOn));
+ $('#soundState').textContent=soundOn?'音效開':'音效關'
+}
+function playKey(id){
+ if(!soundOn)return;
+ try{
+  audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+  const ctx=audioCtx;
+  if(ctx.state!=='running')ctx.resume().catch(()=>{});
+  const steps={
+   prev:[[660,32],[440,46]],next:[[520,32],[780,46]],
+   color:[[640,42],[960,64]],green:[[880,42],[590,64]],
+   start:[[392,38],[588,38],[784,78]],stop:[[588,42],[392,73]],
+   on:[[740,60]]
+  }[id];
+  const rate=ctx.sampleRate, length=steps.reduce((sum,s)=>sum+s[1],0);
+  const buffer=ctx.createBuffer(1,Math.ceil(rate*length/1000),rate);
+  const samples=buffer.getChannelData(0);
+  let offset=0;
+  for(const [hz,ms] of steps){
+   const count=Math.floor(rate*ms/1000);
+   let smooth=0;
+   for(let i=0;i<count;i++){
+    const square=(i*hz/rate)%1<0.5?1:-1;
+    smooth+=(square-smooth)*Math.min(1,13000/rate);
+    const env=Math.min(1,i/(rate*.002),(count-i-1)/(rate*.008));
+    samples[offset++]=.072*smooth*env*(1-.5*i/count)
+   }
+  }
+  voice?.stop();
+  voice=ctx.createBufferSource();
+  voice.buffer=buffer;
+  voice.connect(ctx.destination);
+  voice.start()
+ }catch{/* Audio may be blocked. The demo still works. */}
+}
+soundButton.onclick=()=>{
+ soundOn=!soundOn;
+ try{localStorage.setItem('shelf.sound',soundOn?'on':'off')}catch{}
+ soundLabel();
+ if(soundOn)playKey('on');else voice?.stop()
+};
+soundLabel();
 function switchTo(i){plate=(i+3)%3;draw();tell()}
 function pause(){paused=!paused;sync()}
 function sync(){$('#pause').textContent=paused?'▶ 播放動畫':'Ⅱ 暫停動畫';
@@ -111,15 +165,15 @@ function sync(){$('#pause').textContent=paused?'▶ 播放動畫':'Ⅱ 暫停動
  if(playing&&cycle===null)cycle=setInterval(()=>switchTo(plate+1),3000);
  if(!playing&&cycle!==null){clearInterval(cycle);cycle=null}
  $('#a').classList.toggle('on',color)}
-$('#prev').onclick=()=>{auto=false;switchTo(plate-1);sync()};$('#next').onclick=()=>{auto=false;switchTo(plate+1);sync()};$('#a').onclick=()=>{color=!color;draw();sync()};$('#b').onclick=()=>{auto=paused||!auto;
+$('#prev').onclick=()=>{auto=false;switchTo(plate-1);sync();playKey("prev")};$('#next').onclick=()=>{auto=false;switchTo(plate+1);sync();playKey("next")};$('#a').onclick=()=>{color=!color;draw();sync();playKey(color?"color":"green")};$('#b').onclick=()=>{auto=paused||!auto;
  if(auto){paused=false;switchTo(plate+1)}
- sync()};$('#pause').onclick=pause;
+ sync();playKey(auto?"start":"stop")};$('#pause').onclick=pause;
 onkeydown=e=>{if((e.repeat&&/^[ab]$/i.test(e.key))||e.altKey||e.ctrlKey||e.metaKey)return;let id={arrowright:'next',arrowleft:'prev',a:'a',b:'b'}[e.key.toLowerCase()];if(id){e.preventDefault();$('#'+id).click()}}
 function tell(){
  $('.feedback').textContent=['第 1 盤　花盆','第 2 盤　找到接水盤了！','第 3 盤　墊圈'][plate];
  $('#tryPlate').textContent=plate===1?'◀　回第 1 盤':'▶　看第 2 盤'
 }
-$('#tryPlate').onclick=()=>{auto=false;switchTo(plate===1?0:1);sync();if(innerWidth<=950&&$('.device').getBoundingClientRect().bottom>innerHeight)$('.device').scrollIntoView({block:'center',behavior:paused?'instant':'smooth'})};
+$('#tryPlate').onclick=()=>{auto=false;switchTo(plate===1?0:1);sync();playKey(plate===1?"next":"prev");if(innerWidth<=950&&$('.device').getBoundingClientRect().bottom>innerHeight)$('.device').scrollIntoView({block:'center',behavior:paused?'instant':'smooth'})};
 tell();sync();draw();setInterval(()=>{if(paused||document.hidden||$('canvas').getBoundingClientRect().bottom<0)return;t+=60;draw()},60)
 const imgRef=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim().slice(5,-2);const data=[['只看到花盆，<br>接水盤呢？','這份 3MF 有三盤。第 1 盤只看得到花盆，右邊的第 2 盤才是接水盤。直接在 3MF Shelf 點選盤名，就能看那一盤的預覽。','連檔名都忘了呢？ →',imgRef('plates')],['只記得名字裡<br>有個「Tray」。','在 3MF Shelf 搜尋 Tray，結果就會標出專案和盤號。這次要找的 Drain Tray，就在 Ripple Planter 的第 2 盤。','確定是這一盤，再去切片 →',imgRef('search')],['要補印了，<br>再開切片軟體。','確認是這個接水盤後，按一下 Bambu Studio 開啟整份 3MF 專案，再選第 2 盤切片、列印。','把專案收好，下次更好找 ↓',imgRef('plates')]];
 let step=0;const tabs=[...document.querySelectorAll('.tabs button')];function show(i){step=i;let [title,desc,next,src]=data[i];$('h2').innerHTML=title;$('#desc').textContent=desc;$('#forward').textContent=next;$('#actual').src=src;$('#actual').alt=desc;$('.screen').className='screen s'+(i+1);requestAnimationFrame(()=>requestAnimationFrame(()=>$('.screen').classList.add('show')));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
